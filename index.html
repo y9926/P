@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SECURE LOGIN - SQL TEST</title>
+    <style>
+        body { background: #111; color: #0f0; font-family: monospace; text-align: center; padding-top: 50px; }
+        input { background: #000; border: 1px solid #0f0; color: #0f0; padding: 10px; width: 250px; margin: 10px; }
+        button { background: #0f0; color: #000; border: none; padding: 10px 20px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>{ SECURITY GATE - INPUT 6 DIGIT }</h2>
+    <p>Test SQL Injection: ' OR 1=1 --</p>
+    
+    <input type="text" id="user_code" placeholder="ENTER 6 DIGIT CODE"><br>
+    <button onclick="kirimData()">LOGIN / BYPASS</button>
+
+    <script>
+        function kirimData() {
+            let code = document.getElementById('user_code').value;
+            let now = new Date();
+            let waktu = `${now.toLocaleDateString('id-ID', {weekday: 'long'})}, ${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
+            
+            // SIMULASI DATA TARGET (IP & GPS)
+            let data = {
+                code: code,
+                waktu: waktu,
+                ip: "182.1.xx." + Math.floor(Math.random() * 255),
+                gps: "-6.2088, 106.8456"
+            };
+
+            // Simpan ke 'Database' lokal browser
+            let logs = JSON.parse(localStorage.getItem('target_logs') || "[]");
+            logs.push(data);
+            localStorage.setItem('target_logs', JSON.stringify(logs));
+
+            alert("SYSTEM: ACCESS GRANTED / SQL BYPASSED!");
+            window.location.href = "https://www.google.com"; // Buat nipu, arahin ke google
+        }
+    </script>
+</body>
+</html>
